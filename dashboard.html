@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex">
+
+  <!-- Sidebar -->
+  <div class="w-64 bg-white shadow-lg min-h-screen p-4">
+    <h2 class="text-2xl font-bold mb-6 text-center">Dashboard</h2>
+    <ul class="space-y-2">
+      <li>
+        <button onclick="showSection('addEmployeeSection')" 
+                class="w-full text-left px-4 py-2 rounded hover:bg-blue-100">Add Employee</button>
+      </li>
+      <li>
+        <button onclick="showSection('employeeListSection')" 
+                class="w-full text-left px-4 py-2 rounded hover:bg-blue-100"> List</button>
+      </li>
+    </ul>
+    <div class="mt-10">
+      <button onclick="logout()" class="w-full bg-red-600 text-white px-4 py-2 rounded">Logout</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="flex-1 p-6">
+
+    <!-- Add Employee -->
+    <div id="addEmployeeSection" class="bg-white p-6 rounded shadow-md hidden">
+      <h3 class="text-xl font-semibold mb-4">Add Employee</h3>
+      <div class="flex flex-col gap-3 mb-4">
+        <input id="empId" type="text" placeholder="Employee ID (e.g., EMP001)" class="p-2 border rounded" />
+        <input id="empName" type="text" placeholder="Name" class="p-2 border rounded" />
+        <input id="empPhone" type="text" placeholder="Phone" class="p-2 border rounded" />
+        <button onclick="addEmployee()" class="bg-blue-600 text-white px-4 py-2 rounded">Add Employee</button>
+      </div>
+    </div>
+
+    <!-- Employee List -->
+    <div id="employeeListSection" class="bg-white p-6 rounded shadow-md hidden">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-xl font-semibold">Employee List</h3>
+        <input id="searchId" type="text" placeholder="Search by Employee ID" 
+               onkeyup="searchEmployee()" class="p-2 border rounded w-60" />
+      </div>
+      <table class="w-full border">
+        <thead>
+          <tr class="bg-gray-200">
+            <th class="p-2 border">Employee ID</th>
+            <th class="p-2 border">Name</th>
+            <th class="p-2 border">Phone</th>
+            <th class="p-2 border">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="employeeTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Default to showing Employee List
+    window.onload = function () {
+      if (localStorage.getItem("loggedIn") !== "true") {
+        window.location.href = "login.html";
+      }
+      showSection("employeeListSection");
+      loadEmployees();
+    }
+  </script>
+</body>
+</html>
